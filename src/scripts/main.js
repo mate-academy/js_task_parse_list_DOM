@@ -2,8 +2,6 @@
 
 const list = [...document.querySelectorAll('li')];
 
-// console.log(list);
-
 function convertSalaryToNumber(salary) {
   let cleanedSalary = '';
 
@@ -25,8 +23,17 @@ function sortList(listOfEmployees) {
   });
 }
 
-// console.log(sortList(list));
 sortList(list);
+
+function appendEmployee(sortedEmployees) {
+  const listStructure = document.querySelector('ul');
+
+  for (const employee of sortedEmployees) {
+    listStructure.appendChild(employee);
+  }
+}
+
+appendEmployee(list);
 
 function getEmployees(listOfEmployees) {
   return listOfEmployees.map((employee) => {
@@ -39,6 +46,4 @@ function getEmployees(listOfEmployees) {
   });
 }
 
-const listStructure = document.querySelector('ul');
-
-listStructure.replaceWith(getEmployees(list));
+getEmployees(list);
