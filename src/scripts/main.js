@@ -1,7 +1,9 @@
 'use strict';
 
+// Get a list of employees from the document
 const list = [...document.querySelectorAll('li')];
 
+// Convert salary (string) into number
 function convertSalaryToNumber(salary) {
   let cleanedSalary = '';
 
@@ -14,6 +16,7 @@ function convertSalaryToNumber(salary) {
   return Number(cleanedSalary);
 }
 
+// Sort list items in descending order by salary
 function sortList(listOfEmployees) {
   return listOfEmployees.sort((employee1, employee2) => {
     return (
@@ -25,6 +28,7 @@ function sortList(listOfEmployees) {
 
 sortList(list);
 
+// Update list of employees with sorted employes
 function appendEmployee(sortedEmployees) {
   const listStructure = document.querySelector('ul');
 
@@ -35,6 +39,7 @@ function appendEmployee(sortedEmployees) {
 
 appendEmployee(list);
 
+// Get list of objects (employees) with properties
 function getEmployees(listOfEmployees) {
   return listOfEmployees.map((employee) => {
     return {
