@@ -1,28 +1,14 @@
 'use strict';
 
-// Get a list of employees from the document
-const list = [...document.querySelectorAll('li')];
+// Find `<ul>` element
+const listStructure = document.querySelector('ul');
+
+// Get direct child elements and convert them into array
+const list = [...listStructure.children];
 
 // Convert salary (string) into number
 function convertSalaryToNumber(salary) {
-  let cleanedSalary = '';
-
-  for (const char of salary) {
-    if (char.match(/[0-9]/)) {
-      cleanedSalary += char;
-    }
-  }
-
-  return Number(cleanedSalary);
-}
-
-// Update list of employees with sorted employes
-function appendEmployee(sortedEmployees) {
-  const listStructure = document.querySelector('ul');
-
-  for (const employee of sortedEmployees) {
-    listStructure.appendChild(employee);
-  }
+  return Number(salary.replace(/[^0-9]/g, ''));
 }
 
 // Sort list items in descending order by salary
@@ -34,10 +20,10 @@ function sortList(listOfEmployees) {
     );
   });
 
-  return appendEmployee(sortedList);
-}
+  listStructure.append(...sortedList);
 
-sortList(list);
+  return sortedList;
+}
 
 // Get list of objects (employees) with properties
 function getEmployees(listOfEmployees) {
@@ -51,4 +37,5 @@ function getEmployees(listOfEmployees) {
   });
 }
 
+sortList(list);
 getEmployees(list);
