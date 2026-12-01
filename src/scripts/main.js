@@ -16,18 +16,6 @@ function convertSalaryToNumber(salary) {
   return Number(cleanedSalary);
 }
 
-// Sort list items in descending order by salary
-function sortList(listOfEmployees) {
-  return listOfEmployees.sort((employee1, employee2) => {
-    return (
-      convertSalaryToNumber(employee2.dataset.salary) -
-      convertSalaryToNumber(employee1.dataset.salary)
-    );
-  });
-}
-
-sortList(list);
-
 // Update list of employees with sorted employes
 function appendEmployee(sortedEmployees) {
   const listStructure = document.querySelector('ul');
@@ -37,7 +25,19 @@ function appendEmployee(sortedEmployees) {
   }
 }
 
-appendEmployee(list);
+// Sort list items in descending order by salary
+function sortList(listOfEmployees) {
+  const sortedList = listOfEmployees.sort((employee1, employee2) => {
+    return (
+      convertSalaryToNumber(employee2.dataset.salary) -
+      convertSalaryToNumber(employee1.dataset.salary)
+    );
+  });
+
+  return appendEmployee(sortedList);
+}
+
+sortList(list);
 
 // Get list of objects (employees) with properties
 function getEmployees(listOfEmployees) {
