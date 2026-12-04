@@ -35,7 +35,7 @@ function getEmployees(list) {
     const age = list[i].dataset.age;
 
     employees.push({
-      employeeName,
+      name: employeeName,
       position,
       salary,
       age,
