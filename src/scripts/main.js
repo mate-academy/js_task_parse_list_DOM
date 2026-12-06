@@ -13,17 +13,15 @@ function getSalary(salary) {
   return Number.isFinite(value) && value >= 0 ? value : null;
 }
 
-const employeesList = [...document.querySelectorAll('li')];
-
 function sortList(list) {
-  return list.sort(
+  const employees = [...list.querySelectorAll('li')];
+
+  employees.sort(
     (a, b) => getSalary(b.dataset.salary) - getSalary(a.dataset.salary),
   );
+
+  list.append(...employees);
 }
-
-const salaryDescend = sortList(employeesList);
-
-document.querySelector('ul').append(...salaryDescend);
 
 function getEmployees(list) {
   const employees = [];
@@ -46,4 +44,7 @@ function getEmployees(list) {
   return employees;
 }
 
-getEmployees(document.querySelector('ul'));
+const employeeList = document.querySelector('ul');
+
+sortList(employeeList);
+getEmployees(employeeList);
