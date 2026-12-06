@@ -27,12 +27,13 @@ document.querySelector('ul').append(...salaryDescend);
 
 function getEmployees(list) {
   const employees = [];
+  const listItems = list.querySelectorAll('li');
 
-  for (let i = 0; i < list.length; i++) {
-    const employeeName = list[i].textContent;
-    const position = list[i].dataset.position;
-    const salary = list[i].dataset.salary;
-    const age = list[i].dataset.age;
+  for (let i = 0; i < listItems.length; i++) {
+    const employeeName = listItems[i].textContent;
+    const position = listItems[i].dataset.position;
+    const salary = listItems[i].dataset.salary;
+    const age = listItems[i].dataset.age;
 
     employees.push({
       name: employeeName,
@@ -45,4 +46,4 @@ function getEmployees(list) {
   return employees;
 }
 
-getEmployees([...document.querySelectorAll('li')]);
+getEmployees(document.querySelector('ul'));
