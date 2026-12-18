@@ -5,8 +5,8 @@ function sortList() {
 
   const sorted = list.sort(
     (el1, el2) =>
-      Number(el1.dataset.salary.replaceAll(/[$,]/g, '')) -
-      Number(el2.dataset.salary.replaceAll(/[$,]/g, '')),
+      Number(el2.dataset.salary.replaceAll(/[$,]/g, '')) -
+      Number(el1.dataset.salary.replaceAll(/[$,]/g, '')),
   );
 
   document.querySelector('ul').append(...sorted);
@@ -23,7 +23,7 @@ function getEmployees() {
 
     employees.name = el.textContent;
     employees.position = el.dataset.position;
-    employees.salary = el.dataset.salary;
+    employees.salary = Number(el.dataset.salary.replace(/[,$ ]/g, ''));
     employees.age = Number(el.dataset.age);
 
     arr.push(employees);
