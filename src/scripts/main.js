@@ -1,15 +1,18 @@
 'use strict';
 
-function sortList() {
-  const list = [...document.querySelectorAll('li')];
+function helper(item) {
+  return item.replaceAll(/[$,]/g, '');
+}
 
-  const sorted = list.sort(
+function sortList(list) {
+  const li = [...list.querySelectorAll('li')];
+
+  const sorted = li.sort(
     (el1, el2) =>
-      Number(el2.dataset.salary.replaceAll(/[$,]/g, '')) -
-      Number(el1.dataset.salary.replaceAll(/[$,]/g, '')),
+      Number(helper(el2.dataset.salary)) - Number(helper(el1.dataset.salary)),
   );
 
-  document.querySelector('ul').append(...sorted);
+  list.append(...sorted);
 }
 
 sortList();
