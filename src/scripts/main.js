@@ -15,13 +15,13 @@ function sortList(list) {
   list.append(...sorted);
 }
 
-sortList();
+sortList(document.querySelector('ul'));
 
-function getEmployees() {
-  const list = [...document.querySelectorAll('li')];
+function getEmployees(list) {
+  const li = [...list.querySelectorAll('li')];
   const arr = [];
 
-  list.forEach((el) => {
+  li.forEach((el) => {
     const employees = {};
 
     employees.name = el.textContent;
@@ -35,4 +35,4 @@ function getEmployees() {
   return arr;
 }
 
-getEmployees();
+getEmployees(document.querySelector('ul'));
