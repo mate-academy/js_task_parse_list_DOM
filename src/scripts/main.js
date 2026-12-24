@@ -28,4 +28,4 @@ const getEmployees = (list) => {
   });
 };
 
-getEmployees();
+getEmployees(sortedEmployees);
